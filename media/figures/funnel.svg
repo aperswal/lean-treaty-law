@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect width="1200" height="560" fill="#f3efe6"/>
+  <g fill="#141414">
+    <rect x="60" y="60" width="1080" height="80" fill="#141414"/>
+    <text x="80" y="112" fill="#f3efe6" font-size="34" font-family="Georgia, serif">16,206</text>
+    <text x="260" y="110" fill="#f3efe6" font-size="24">treaties with numbered articles, from 3,224 volumes</text>
+    <rect x="60" y="160" width="860" height="80" fill="#3a3733"/>
+    <text x="80" y="212" fill="#f3efe6" font-size="34" font-family="Georgia, serif">8,171</text>
+    <text x="260" y="210" fill="#f3efe6" font-size="24">read cleanly enough to check</text>
+    <rect x="60" y="260" width="720" height="80" fill="#6b6760"/>
+    <text x="80" y="312" fill="#f3efe6" font-size="34" font-family="Georgia, serif">37,342</text>
+    <text x="260" y="310" fill="#f3efe6" font-size="24">references inside those treaties</text>
+    <rect x="60" y="360" width="60" height="80" fill="#d7263d"/>
+    <text x="140" y="412" font-size="34" font-family="Georgia, serif" fill="#d7263d">8</text>
+    <text x="180" y="410" font-size="24">proved by Lean to point at an article or paragraph that does not exist</text>
+    <text x="60" y="500" font-size="22" fill="#6b6760">I read all 8 against the scanned pages and the other language versions. All 8 are real errors.</text>
+  </g>
+</svg>

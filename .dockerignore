@@ -1,0 +1,13 @@
+.env
+.env.*
+.git
+.lake
+.venv
+src-data
+scratch
+media
+results
+Gen
+cloud/node_modules
+cloud/.wrangler
+**/__pycache__

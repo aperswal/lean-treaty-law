@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lean Treaty Law</title>
+<style>
+  :root { --paper: #f3efe6; --ink: #141414; --muted: #6b6760; --hi: #ffd23f; --red: #d7263d; --line: #d9d3c5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); position: relative; }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  .kicker { position: absolute; left: 160px; top: 120px; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .headline { position: absolute; left: 160px; right: 160px; font-family: Georgia, serif; font-size: 84px; line-height: 1.12; }
+  .caption { position: absolute; left: 160px; right: 160px; bottom: 120px; font-family: Georgia, serif; font-size: 52px; line-height: 1.25; }
+  .word { display: inline-block; white-space: pre; }
+  .mark { background: linear-gradient(var(--hi), var(--hi)) no-repeat 0 85% / var(--w, 0%) 38%; }
+  .red { color: var(--red); }
+  .card { position: absolute; left: 50%; top: 46%; background: #fffdf8; box-shadow: 0 2px 0 var(--line), 0 18px 40px rgba(20, 20, 20, 0.10); overflow: hidden; }
+  .card img { display: block; width: 100%; height: 100%; }
+  .card .hl { position: absolute; background: rgba(255, 210, 63, 0.55); mix-blend-mode: multiply; transform-origin: left center; }
+  .tag { position: absolute; left: 160px; top: 110px; font-size: 28px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .boxes { position: absolute; left: 160px; right: 160px; top: 430px; height: 120px; }
+  .box { position: absolute; top: 0; width: 44px; height: 120px; border: 3px solid var(--ink); background: #fffdf8; font-size: 18px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
+  .box.ghost { border: 3px dashed var(--red); color: var(--red); background: transparent; }
+  .arrow { position: absolute; height: 6px; background: var(--red); top: 395px; transform-origin: left center; }
+  .arrowhead { position: absolute; width: 0; height: 0; border-top: 16px solid transparent; border-bottom: 16px solid transparent; border-left: 26px solid var(--red); }
+  .funnel { position: absolute; left: 160px; right: 160px; top: 250px; }
+  .row { display: flex; align-items: baseline; gap: 36px; height: 128px; border-bottom: 2px solid var(--line); }
+  .row .num { font-family: Georgia, serif; font-size: 92px; width: 520px; text-align: right; font-variant-numeric: tabular-nums; }
+  .row .lab { font-size: 40px; color: var(--muted); }
+  .row.last .num { color: var(--red); }
+  .pair { position: absolute; top: 330px; width: 700px; height: 380px; border: 3px solid var(--ink); background: #fffdf8; padding: 48px; }
+  .pair h3 { font-family: Georgia, serif; font-size: 54px; font-weight: normal; }
+  .pair p { font-size: 34px; color: var(--muted); margin-top: 18px; }
+  .pair .big { font-family: Georgia, serif; font-size: 120px; margin-top: 30px; }
+  .url { position: absolute; left: 160px; bottom: 120px; font-size: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="../figures/pages.js"></script>
+<script>
+window.DURATION = 80;
+const W = 1920, H = 1080;
+const META = window.FIGURES || {};
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const spring = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3) * Math.cos(x * Math.PI * 0.5) ; };
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const stage = document.getElementById("stage");
+const scenes = [];
+
+function el(tag, cls, parent, html) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (html !== undefined) node.innerHTML = html;
+  (parent || stage).appendChild(node);
+  return node;
+}
+
+function words(parent, text) {
+  return text.split(/(\s+)/).filter(Boolean).map((piece) => el("span", "word", parent, piece));
+}
+
+function reveal(list, t, start, per) {
+  list.forEach((node, i) => {
+    const k = ease(span(t, start + i * per, start + i * per + 0.35));
+    node.style.opacity = k;
+    node.style.transform = `translateY(${(1 - k) * 22}px)`;
+  });
+}
+
+function fade(layer, t, a, b, edge = 0.4) {
+  const k = Math.min(ease(span(t, a, a + edge)), 1 - ease(span(t, b - edge, b)));
+  layer.style.opacity = k;
+  return k;
+}
+
+function scene(a, b, build, draw) {
+  const layer = el("div", "layer");
+  const state = build(layer);
+  scenes.push({ a, b, layer, state, draw });
+}
+
+function cardScene(a, b, name, tag, line, opts = {}) {
+  scene(a, b, (layer) => {
+    const card = el("div", "card", layer);
+    const img = el("img", "", card);
+    img.src = `../figures/${name}-plain.png`;
+    const meta = META[name] || { boxes: [] };
+    const hls = meta.boxes.map(() => el("div", "hl", card));
+    el("div", "tag", layer, tag);
+    const cap = el("div", "caption", layer);
+    const capWords = words(cap, line);
+    return { card, img, hls, meta, capWords };
+  }, (s, t) => {
+    const nw = s.img.naturalWidth || 1, nh = s.img.naturalHeight || 1;
+    const scale = Math.min(1600 / nw, 580 / nh, 1.8);
+    const zoom = 1 + 0.04 * span(t, a, b);
+    const w = nw * scale, h = nh * scale;
+    s.card.style.width = `${w}px`;
+    s.card.style.height = `${h}px`;
+    const rise = ease(span(t, a, a + 0.6));
+    s.card.style.transform = `translate(-50%, -50%) translate(0, ${(1 - rise) * 40}px) scale(${zoom})`;
+    const start = a + 0.9;
+    s.meta.boxes.forEach((box, i) => {
+      const k = ease(span(t, start + i * 0.45, start + i * 0.45 + 0.6));
+      const node = s.hls[i];
+      node.style.left = `${box[0] * scale}px`;
+      node.style.top = `${box[1] * scale}px`;
+      node.style.width = `${(box[2] - box[0]) * scale}px`;
+      node.style.height = `${(box[3] - box[1]) * scale}px`;
+      node.style.transform = `scaleX(${k})`;
+    });
+    reveal(s.capWords, t, a + (opts.captionAt ?? 1.4), 0.05);
+  });
+}
+
+scene(0, 6.6, (layer) => {
+  const a = el("div", "headline", layer); a.style.top = "260px";
+  const b = el("div", "headline", layer); b.style.top = "440px";
+  const c = el("div", "headline", layer); c.style.top = "620px";
+  return { a: words(a, "The UN keeps a copy of every treaty."), b: words(b, "I checked 16,206 of them with Lean."), c: words(c, "8 point at text that does not exist.") };
+}, (s, t) => {
+  reveal(s.a, t, 0.2, 0.09);
+  reveal(s.b, t, 2.0, 0.08);
+  reveal(s.c, t, 4.0, 0.12);
+  s.c.forEach((node, i) => { if (i === 0) node.classList.add("red"); });
+});
+
+scene(6.6, 14.2, (layer) => {
+  el("div", "kicker", layer, "France and Nigeria, tax agreement, 1990");
+  const row = el("div", "boxes", layer);
+  const boxes = [];
+  for (let i = 1; i <= 31; i++) {
+    const box = el("div", i === 31 ? "box ghost" : "box", row, String(i));
+    box.style.left = `${(i - 1) * 51}px`;
+    boxes.push(box);
+  }
+  const arrow = el("div", "arrow", layer);
+  const head = el("div", "arrowhead", layer);
+  const cap = el("div", "caption", layer);
+  return { boxes, arrow, head, cap: words(cap, "Article 28 sends you to Article 31. The agreement stops at 30.") };
+}, (s, t) => {
+  s.boxes.forEach((box, i) => {
+    const k = spring(span(t, 6.8 + i * 0.05, 7.3 + i * 0.05));
+    box.style.opacity = i === 30 ? ease(span(t, 10.2, 10.8)) : k;
+    box.style.transform = `translateY(${(1 - k) * 30}px)`;
+    box.style.background = i === 27 && t > 8.6 ? "#ffd23f" : "";
+  });
+  const from = 160 + 27 * 51 + 22, to = 160 + 30 * 51 + 22;
+  const k = ease(span(t, 9.0, 10.2));
+  s.arrow.style.left = `${from}px`;
+  s.arrow.style.width = `${(to - from) * k}px`;
+  s.head.style.left = `${from + (to - from) * k - 6}px`;
+  s.head.style.top = "382px";
+  s.head.style.opacity = k > 0.02 ? 1 : 0;
+  reveal(s.cap, t, 10.6, 0.06);
+});
+
+cardScene(14.2, 18.6, "28607-en", "UNTS 28607 · English text", "“under Article 31”");
+cardScene(18.6, 22.6, "28607-fr", "UNTS 28607 · French text, equally authentic", "The French says 31 too.");
+cardScene(22.6, 26.6, "28607-end", "UNTS 28607 · the last article", "The termination article is number 30.");
+
+scene(26.6, 37, (layer) => {
+  el("div", "kicker", layer, "How the check works");
+  const f = el("div", "funnel", layer);
+  const rows = [
+    [16206, "treaties in 3,224 volumes of the UN Treaty Series"],
+    [8171, "read cleanly enough to check"],
+    [37342, "references from one article to another"],
+    [8, "proved by Lean to point at nothing. All 8 are real."],
+  ].map(([n, label], i) => {
+    const row = el("div", i === 3 ? "row last" : "row", f);
+    const num = el("div", "num", row, "0");
+    el("div", "lab", row, label);
+    return { row, num, n };
+  });
+  return { rows };
+}, (s, t) => {
+  s.rows.forEach((r, i) => {
+    const a = 27.2 + i * 2.1;
+    const k = ease(span(t, a, a + 0.5));
+    r.row.style.opacity = k;
+    r.row.style.transform = `translateX(${(1 - k) * -40}px)`;
+    const c = ease(span(t, a, a + 1.0));
+    r.num.textContent = Math.round(r.n * c).toLocaleString("en-US");
+  });
+});
+
+scene(37, 41.4, (layer) => {
+  el("div", "kicker", layer, "Berne, 14 January 1957");
+  const l = el("div", "pair", layer, "<h3>Income convention</h3><p>Denmark and Switzerland</p><div class='big'>14 articles</div>");
+  const r = el("div", "pair", layer, "<h3>Inheritance convention</h3><p>Denmark and Switzerland</p><div class='big'>8 articles</div>");
+  l.style.left = "160px"; r.style.left = "1060px";
+  const cap = el("div", "caption", layer);
+  return { l, r, cap: words(cap, "Signed the same day, by the same people.") };
+}, (s, t) => {
+  [s.l, s.r].forEach((n, i) => {
+    const k = spring(span(t, 37.2 + i * 0.4, 37.9 + i * 0.4));
+    n.style.opacity = k;
+    n.style.transform = `translateY(${(1 - k) * 50}px)`;
+  });
+  reveal(s.cap, t, 38.6, 0.07);
+});
+
+cardScene(41.4, 45.6, "4160-en", "UNTS 4160 · income convention, 14 articles", "Here, “article 14” is right.");
+cardScene(45.6, 50.2, "4161-en", "UNTS 4161 · inheritance convention, 8 articles", "Same sentence, copied over. There is no article 14.");
+cardScene(50.2, 55, "4161-da", "UNTS 4161 · Danish original", "The signed Danish text says article 8. The UN’s translation got it wrong.");
+
+const montage = [
+  ["26712-en", "USSR and Malaysia, 1987", "Paragraph 4 of an article with three."],
+  ["38005-en", "Brazil and Portugal, 2000", "Paragraph 3 of an article with two."],
+  ["21317-en", "PAHO and Saint Lucia, 1981", "Paragraph 4 of an article with three."],
+  ["38415-en", "EUROFISH, 2000", "Paragraph 12 of an article with eleven."],
+  ["36304-en", "Belgium and Sweden, 1991", "UN translation says 6. The originals say 5."],
+  ["40316-en", "Nordic tax convention, 1996", "UN translation says article 6. The originals say 10."],
+];
+montage.forEach(([name, tag, line], i) => cardScene(55 + i * 2.6, 57.6 + i * 2.6, name, tag, line, { captionAt: 0.5 }));
+
+scene(70.6, 80, (layer) => {
+  const a = el("div", "headline", layer); a.style.top = "260px";
+  const b = el("div", "headline", layer); b.style.top = "480px";
+  el("div", "url", layer, "github.com/aperswal/lean-treaty-law");
+  return { a: words(a, "5 errors are in texts governments signed."), b: words(b, "3 are in the UN’s own translations.") };
+}, (s, t) => {
+  reveal(s.a, t, 70.9, 0.08);
+  reveal(s.b, t, 72.6, 0.08);
+});
+
+window.seek = async (t) => {
+  for (const s of scenes) {
+    const on = t >= s.a - 0.01 && t <= s.b + 0.01;
+    s.layer.style.display = on ? "block" : "none";
+    if (!on) continue;
+    fade(s.layer, t, s.a, s.b, 0.35);
+    s.draw(s.state, t);
+  }
+};
+
+window.ready = Promise.all([...document.images].map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })));
+window.seek(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+ "acts": 16206,
+ "sections": 177795,
+ "subdivisions": 160978,
+ "spentSections": 0,
+ "citations": 92126,
+ "citationsByContext": {
+  "bare": 55165,
+  "otherInstrument": 22774,
+  "self": 14187
+ },
+ "citationsByResolution": {
+  "unchecked": 45074,
+  "outsideCorpus": 9710,
+  "internal": 37342
+ },
+ "internalRefs": 37342,
+ "externalRefs": 0,
+ "kernelFaultsByKind": {
+  "missingSection": 2,
+  "missingSubdivision": 6
+ },
+ "duplicateSections": 0,
+ "source": {
+  "treaties": 16206,
+  "complete": 8171,
+  "byCompleteness": {
+   "partial": 8035,
+   "complete": 8171
+  }
+ }
+}

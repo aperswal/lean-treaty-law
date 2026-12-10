@@ -1,0 +1,6 @@
+name = "lean-treaty-law"
+version = "0.1.0"
+defaultTargets = ["LawKit"]
+
+[[lean_lib]]
+name = "LawKit"

@@ -1,0 +1,14 @@
+.lake/
+.venv/
+src-data/
+__pycache__/
+.coverage
+*.olean
+.env
+Gen/
+LawKit/Index/
+LawKit/Index.lean
+cloud/node_modules/
+cloud/.wrangler/
+results/build-log.txt
+results/generate/
