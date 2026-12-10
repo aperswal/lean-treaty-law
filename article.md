@@ -16,6 +16,8 @@ I found this one, and seven more like it, by checking every treaty in the United
 
 ![16,206 treaties, 8,171 checked, 37,342 references, 8 that point at nothing](media/figures/funnel.svg)
 
+The 80-second version: [media/lean-treaty-law.mp4](media/lean-treaty-law.mp4).
+
 ## How the check works
 
 A treaty is full of sentences like "subject to paragraph 4 of Article 21". That sentence works only if Article 21 has a paragraph 4.

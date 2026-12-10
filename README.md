@@ -2,7 +2,7 @@
 
 The UN Treaty Series in Lean 4. Lean's kernel proves which references from one article to another point at nothing.
 
-16,206 treaties from 3,224 volumes. 8 confirmed errors. Read [article.md](article.md).
+16,206 treaties from 3,224 volumes. 8 confirmed errors. Read [article.md](article.md) or watch [the video](media/lean-treaty-law.mp4).
 
 ## Setup
 
