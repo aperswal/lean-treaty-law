@@ -1,23 +1,23 @@
-1/3 (attach media/lean-treaty-law.mp4)
+I formalized the UN Treaty Series in Lean.
 
-I ran every treaty in the UN Treaty Series through Lean, a proof checker. 16,206 treaties, back to 1946.
+16,206 treaties from 3,224 volumes, back to 1946. 37,342 cross-references were checked by the Lean kernel, and 8 point at articles that don't exist, each confirmed against the scan.
 
-8 of them point to text that isn't there. In 3 of those, the UN's own English translation got the number wrong.
-
----
-
-2/3
-
-France and Nigeria's 1990 tax treaty cites Article 31. It has 30. The English and French copies both say 31.
-
-A 1957 Danish-Swiss convention cites article 14. It has 8. The UN translator copied the line from a sister treaty signed the same day.
-
-All 8, with the scanned pages: github.com/aperswal/lean-treaty-law/blob/main/article.md
+I also traced each one to its source: 5 are in signed texts, 3 in the UN's own translations. Full writeup below.
 
 ---
 
-3/3
+France and Nigeria's 1990 tax treaty cites Article 31. It has 30, in English and in French.
 
-Each treaty becomes data: which articles it has and which it cites. Lean proves which citations point at nothing. Then I read every hit against the scans.
+A 1957 Danish-Swiss convention cites article 14. It has 8. The UN translator copied the sentence from a sister treaty signed the same day.
 
-Code and results are open, so you can rerun it: github.com/aperswal/lean-treaty-law
+Every error, with the scanned page:
+https://github.com/aperswal/lean-treaty-law/blob/main/article.md
+
+---
+
+Each treaty becomes data: the articles it has and the ones it cites. Lean proves which citations miss.
+
+The errors have sat in these treaties for decades. Now a proof checker finds them.
+
+🇺🇳 UN Treaty Series in Lean:
+https://github.com/aperswal/lean-treaty-law

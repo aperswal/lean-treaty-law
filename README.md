@@ -32,3 +32,7 @@ sh tools/cloud.sh start check
 ## Output
 
 `results/faults.csv` lists every reference Lean proved points at nothing. `results/counts.json` has the totals.
+
+## License
+
+Apache 2.0. See `LICENSE`.
