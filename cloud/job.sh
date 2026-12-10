@@ -31,7 +31,20 @@ check() {
   return "$status"
 }
 
+compare() {
+  rclone copy "$treaties/unts" src-data/unts --include "v*.txt" --transfers 64
+  uv run --no-sync untreaty compare --src src-data/unts --out . --workers "$(nproc)"
+  rclone copy results/language-mismatches.csv "$treaties/results"
+}
+
+ended() {
+  rclone copy "$treaties/unts" src-data/unts --include "v*.txt" --transfers 64
+  uv run --no-sync untreaty ended --src src-data/unts --out . --workers "$(nproc)"
+  rclone copy results/ended-references.csv "$treaties/results"
+}
+
 figures() {
+  rclone copyto "$treaties/figures-request.json" tools/figures.json 2>/dev/null || true
   mkdir -p /tmp/pdf
   for volume in $(python3 -c 'import json; print(" ".join(sorted({str(f["volume"]) for f in json.load(open("tools/figures.json"))})))'); do
     curl -sSfL -A "lean-treaty-law" -o "/tmp/pdf/v$volume.pdf" "https://treaties.un.org/doc/Publication/UNTS/Volume%20$volume/v$volume.pdf"
@@ -46,6 +59,8 @@ exec > /tmp/job.log 2>&1
 report running
 case "$JOB" in
   check) check ;;
+  compare) compare ;;
+  ended) ended ;;
   figures) figures ;;
   *) echo "unknown job $JOB"; exit 64 ;;
 esac

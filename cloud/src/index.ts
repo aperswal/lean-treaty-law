@@ -14,11 +14,11 @@ export interface ShardState {
   status: string;
 }
 
-const JOBS = ["check", "figures"] as const;
+const JOBS = ["check", "compare", "ended", "figures"] as const;
 type Job = (typeof JOBS)[number];
 const MAX_SHARDS = 64;
 const STATUS_PREFIX = "status/treaty-";
-const GENERATION = "g4";
+const GENERATION = "g16";
 const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
 const HTTP_ACCEPTED = 202;
 const HTTP_BAD_REQUEST = 400;

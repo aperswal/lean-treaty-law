@@ -2,7 +2,7 @@ import argparse
 import csv
 import os
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 import structlog
@@ -10,9 +10,12 @@ import structlog
 from lawkit.lean import Shard, index_modules, shards
 from lawkit.results import write_results
 from untreaty.build import Parsed, check_all, parse_all
+from untreaty.compare import compare_all, write_mismatches
+from untreaty.ended import ended_all, write_reliances
 
 
 class Arguments(argparse.Namespace):
+    command: str = "generate"
     src: Path = Path("src-data/unts")
     out: Path = Path()
     workers: int = os.cpu_count() or 1
@@ -20,7 +23,7 @@ class Arguments(argparse.Namespace):
 
 def parse_args(argv: Sequence[str] | None) -> Arguments:
     parser = argparse.ArgumentParser(prog="untreaty")
-    parser.add_argument("command", choices=["generate"])
+    parser.add_argument("command", choices=sorted(COMMANDS))
     parser.add_argument("--src", type=Path, default=Arguments.src)
     parser.add_argument("--out", type=Path, default=Arguments.out)
     parser.add_argument("--workers", type=int, default=Arguments.workers)
@@ -63,6 +66,27 @@ def generate(source: Path, out: Path, workers: int) -> dict[str, object]:
     return summary
 
 
+def compare(source: Path, out: Path, workers: int) -> int:
+    found = compare_all(source, workers)
+    write_mismatches(out / "results" / "language-mismatches.csv", found)
+    structlog.stdlib.get_logger().info("compared", mismatches=len(found))
+    return len(found)
+
+
+def ended(source: Path, out: Path, workers: int) -> int:
+    found = ended_all(source, workers)
+    write_reliances(out / "results" / "ended-references.csv", found)
+    structlog.stdlib.get_logger().info("ended", references=len(found))
+    return len(found)
+
+
+COMMANDS: dict[str, Callable[[Path, Path, int], object]] = {
+    "generate": generate,
+    "compare": compare,
+    "ended": ended,
+}
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     structlog.configure(
         processors=[
@@ -72,4 +96,4 @@ def main(argv: Sequence[str] | None = None) -> None:
         ]
     )
     arguments = parse_args(argv)
-    generate(arguments.src, arguments.out, arguments.workers)
+    COMMANDS[arguments.command](arguments.src, arguments.out, arguments.workers)
