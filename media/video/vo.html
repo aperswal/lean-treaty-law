@@ -4,303 +4,72 @@
 <meta charset="utf-8">
 <title>Lean Treaty Law, voiceover cut</title>
 <style>
-  :root { --paper: #f3efe6; --ink: #141414; --muted: #6b6760; --hi: #ffd23f; --red: #d7263d; --line: #d9d3c5; --green: #2f7d4f; }
+  :root { --ink: #161514; --muted: #6d665b; --hi: #ffd23f; --red: #c8322b; --line: #d8cfbd; --card: #fbf8f1; --navy: #1f3a5f; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
-  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); position: relative; }
-  .layer { position: absolute; inset: 0; opacity: 0; }
-  .kicker { position: absolute; left: 160px; top: 120px; font-size: 30px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  .headline { position: absolute; left: 160px; right: 160px; font-family: Georgia, serif; font-size: 96px; line-height: 1.1; }
-  .sub { position: absolute; left: 160px; right: 160px; font-size: 40px; color: var(--muted); }
-  .word { display: inline-block; white-space: pre; }
-  .red { color: var(--red); }
-  .card { position: absolute; left: 50%; top: 48%; background: #fffdf8; box-shadow: 0 2px 0 var(--line), 0 18px 40px rgba(20, 20, 20, 0.10); overflow: hidden; }
-  .card img { display: block; width: 100%; height: 100%; }
-  .card .hl { position: absolute; background: rgba(255, 210, 63, 0.55); mix-blend-mode: multiply; transform-origin: left center; }
-  .code { position: absolute; left: 160px; right: 160px; top: 230px; background: #1b1a18; color: #ece6d8; border-radius: 6px; padding: 48px 56px; font-family: Menlo, "SF Mono", monospace; font-size: 30px; line-height: 1.55; white-space: pre; height: 560px; }
-  .code .k { color: #e7b85c; }
-  .code .s { color: #9fc48a; }
-  .code .f { color: #ff8b8b; }
-  .ok { position: absolute; left: 160px; top: 840px; font-size: 40px; color: var(--green); font-weight: 600; }
-  .grid { position: absolute; left: 160px; top: 260px; width: 1600px; height: 560px; }
-  .grid canvas { width: 1600px; height: 560px; }
-  .count { position: absolute; left: 160px; top: 860px; font-family: Georgia, serif; font-size: 64px; }
-  .col { position: absolute; top: 250px; width: 760px; }
-  .col h4 { font-size: 30px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: normal; margin-bottom: 28px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 12px; }
-  .chip { width: 76px; height: 64px; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 26px; background: #fffdf8; }
-  .chip.bad { border-color: var(--red); color: var(--red); border-style: dashed; }
-  .bar { position: absolute; left: 160px; top: 560px; width: 1600px; height: 28px; background: var(--line); }
-  .bar div { height: 100%; background: var(--ink); width: 0; }
-  .funnel { position: absolute; left: 160px; right: 160px; top: 260px; }
-  .row { display: flex; align-items: baseline; gap: 36px; height: 140px; border-bottom: 2px solid var(--line); }
-  .row .num { font-family: Georgia, serif; font-size: 100px; width: 560px; text-align: right; font-variant-numeric: tabular-nums; }
-  .row .lab { font-size: 40px; color: var(--muted); }
-  .row.last .num { color: var(--red); }
-  .boxes { position: absolute; left: 160px; right: 160px; top: 470px; height: 120px; }
-  .box { position: absolute; top: 0; width: 44px; height: 120px; border: 3px solid var(--ink); background: #fffdf8; font-size: 18px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { background: #efe8da url(../art/paper.jpg) center / cover; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); position: relative; }
+  #stage { position: absolute; inset: 0; z-index: 1; }
+  .layer, .shot { position: absolute; inset: 0; transform-origin: 50% 45%; overflow: hidden; }
+  .layer > *:not(.shot), .shot > *:not(.full) { position: absolute; }
+  .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+  .doc { background: var(--card); padding: 14px; box-shadow: 0 1px 0 var(--line), 0 16px 34px rgba(40, 30, 10, 0.2); }
+  .pg { position: relative; }
+  .pg img { display: block; width: 100%; height: auto; filter: sepia(0.18) contrast(1.06); }
+  .hl { position: absolute; background: rgba(255, 210, 63, 0.62); mix-blend-mode: multiply; transform-origin: left center; }
+  .tape { position: absolute; top: -18px; left: 50%; width: 150px; height: 36px; margin-left: -75px; background: rgba(232, 220, 182, 0.8); transform: rotate(-3deg); z-index: 2; }
+  .doclabel { position: absolute; left: 4px; top: -46px; font-size: 24px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .ring { position: absolute; overflow: visible; }
+  .ring path { fill: none; stroke: var(--red); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1 1; }
+  .chip .ring { left: -18px; top: -18px; width: calc(100% + 36px); height: calc(100% + 36px); }
+  .strip { background: #fffdf7; padding: 16px 30px; font-family: Georgia, serif; font-size: 46px; white-space: nowrap; box-shadow: 0 2px 0 var(--line), 0 10px 22px rgba(40, 30, 10, 0.16); }
+  .strip.big { font-size: 64px; white-space: normal; max-width: 1400px; text-align: center; line-height: 1.15; padding: 30px 50px; }
+  .strip.redline { outline: 5px solid var(--red); color: var(--red); }
+  .strip.count { font-size: 64px; }
+  .strip.url { font-size: 60px; padding: 28px 48px; }
+  .stamp { border: 5px solid var(--red); color: var(--red); background: rgba(255, 253, 247, 0.85); padding: 12px 26px; font-family: "Courier New", monospace; font-weight: 700; font-size: 38px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  .paras { display: flex; gap: 22px; }
+  .para { width: 230px; height: 130px; border: 4px solid var(--ink); background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .para.ghost { border: 4px dashed var(--red); color: var(--red); background: transparent; }
+  .index, .list, .pair { background: var(--card); padding: 40px 46px; box-shadow: 0 2px 0 var(--line), 0 16px 34px rgba(40, 30, 10, 0.16); }
+  .index { width: 700px; }
+  .index h4, .list h4 { font-family: Georgia, serif; font-size: 44px; font-weight: normal; margin-bottom: 26px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { position: relative; width: 92px; height: 64px; border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .chip.bad { border: 3px dashed var(--red); color: var(--red); }
+  .funnel { left: 0; top: 0; }
+  .funnel .row { position: absolute; left: 200px; right: 200px; display: flex; align-items: baseline; gap: 40px; height: 170px; border-bottom: 3px solid var(--line); }
+  .funnel .row:nth-child(1) { top: 180px; } .funnel .row:nth-child(2) { top: 380px; } .funnel .row:nth-child(3) { top: 580px; }
+  .num { font-family: Georgia, serif; font-size: 120px; width: 620px; text-align: right; font-variant-numeric: tabular-nums; }
+  .lab { font-size: 44px; color: var(--muted); }
+  .boxes { width: 1581px; height: 120px; }
+  .box { position: absolute; top: 0; width: 44px; height: 120px; border: 3px solid var(--ink); background: var(--card); font-size: 18px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
   .box.ghost { border: 3px dashed var(--red); color: var(--red); background: transparent; }
-  .arrow { position: absolute; height: 6px; background: var(--red); top: 435px; transform-origin: left center; }
-  .arrowhead { position: absolute; width: 0; height: 0; border-top: 16px solid transparent; border-bottom: 16px solid transparent; border-left: 26px solid var(--red); top: 422px; }
-  .tag { position: absolute; left: 160px; top: 110px; font-size: 28px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-  .pair { position: absolute; top: 330px; width: 700px; height: 380px; border: 3px solid var(--ink); background: #fffdf8; padding: 48px; }
-  .pair h3 { font-family: Georgia, serif; font-size: 54px; font-weight: normal; }
-  .pair p { font-size: 34px; color: var(--muted); margin-top: 18px; }
-  .pair .big { font-family: Georgia, serif; font-size: 120px; margin-top: 30px; }
-  .list { position: absolute; top: 250px; width: 760px; }
-  .list h4 { font-family: Georgia, serif; font-size: 56px; font-weight: normal; margin-bottom: 30px; }
-  .list li { list-style: none; font-size: 38px; padding: 16px 0; border-bottom: 2px solid var(--line); }
-  .url { position: absolute; left: 160px; top: 560px; font-family: Georgia, serif; font-size: 72px; }
-  .license { position: absolute; left: 160px; top: 690px; font-size: 40px; color: var(--muted); }
+  .arrow { position: absolute; top: -40px; height: 6px; background: var(--red); }
+  .pair { width: 680px; }
+  .pair h3 { font-family: Georgia, serif; font-size: 52px; font-weight: normal; }
+  .pair .big { font-family: Georgia, serif; font-size: 120px; margin-top: 24px; }
+  .list { width: 740px; }
+  .list li { list-style: none; font-size: 36px; padding: 14px 0; border-bottom: 2px solid var(--line); }
+  .red { color: var(--red); }
+  .bar { position: absolute; left: 260px; top: 520px; width: 1400px; height: 90px; border: 4px solid var(--ink); background: var(--card); }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255, 210, 63, 0.7); }
+  .bar .tick { position: absolute; top: -70px; height: 230px; width: 0; border-left: 5px solid var(--ink); }
+  .bar .tick.red { border-left: 5px dashed var(--red); }
+  .bar .who { position: absolute; top: 14px; width: 54px; height: 54px; margin-left: -27px; border-radius: 50%; background: var(--navy); }
+  .barlab { font-family: Georgia, serif; font-size: 40px; white-space: nowrap; }
+  .para .ring { left: -24px; top: -24px; width: calc(100% + 48px); height: calc(100% + 48px); }
+  #grain { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 5; mix-blend-mode: multiply; opacity: 0.22; pointer-events: none; }
+  #cap { position: absolute; left: 0; right: 0; bottom: 64px; z-index: 6; text-align: center; font-weight: 800; font-size: 66px; color: #fff; transform-origin: 50% 100%;
+    text-shadow: 0 0 3px #000, 3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 0 4px 0 #000, 0 -4px 0 #000, 4px 0 0 #000, -4px 0 0 #000, 0 10px 22px rgba(0, 0, 0, 0.35); }
+  #cap .y { color: var(--hi); }
 </style>
 </head>
 <body>
 <div id="stage"></div>
 <script src="../figures/pages.js"></script>
-<script>
-window.DURATION = 100;
-const META = window.FIGURES || {};
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const ease = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
-const spring = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3) * Math.cos(x * Math.PI * 0.5); };
-const span = (t, a, b) => clamp((t - a) / (b - a));
-const stage = document.getElementById("stage");
-const scenes = [];
-
-function el(tag, cls, parent, html) {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (html !== undefined) node.innerHTML = html;
-  (parent || stage).appendChild(node);
-  return node;
-}
-function words(parent, text) {
-  return text.split(/(\s+)/).filter(Boolean).map((piece) => el("span", "word", parent, piece));
-}
-function reveal(list, t, start, per) {
-  list.forEach((node, i) => {
-    const k = ease(span(t, start + i * per, start + i * per + 0.35));
-    node.style.opacity = k;
-    node.style.transform = `translateY(${(1 - k) * 22}px)`;
-  });
-}
-function rise(node, t, a, dist = 40) {
-  const k = spring(span(t, a, a + 0.7));
-  node.style.opacity = k;
-  node.style.transform = `translateY(${(1 - k) * dist}px)`;
-}
-function scene(a, b, build, draw) {
-  const layer = el("div", "layer");
-  scenes.push({ a, b, layer, state: build(layer), draw });
-}
-function cardScene(a, b, name, tag) {
-  scene(a, b, (layer) => {
-    const card = el("div", "card", layer);
-    const img = el("img", "", card);
-    img.src = `../figures/${name}-plain.png`;
-    const meta = META[name] || { boxes: [] };
-    el("div", "tag", layer, tag);
-    return { card, img, meta, hls: meta.boxes.map(() => el("div", "hl", card)) };
-  }, (s, t) => {
-    const nw = s.img.naturalWidth || 1, nh = s.img.naturalHeight || 1;
-    const scale = Math.min(1600 / nw, 600 / nh, 1.9);
-    s.card.style.width = `${nw * scale}px`;
-    s.card.style.height = `${nh * scale}px`;
-    const k = ease(span(t, a, a + 0.6));
-    s.card.style.transform = `translate(-50%, -50%) translate(0, ${(1 - k) * 40}px) scale(${1 + 0.04 * span(t, a, b)})`;
-    s.meta.boxes.forEach((box, i) => {
-      const h = ease(span(t, a + 0.8 + i * 0.45, a + 1.4 + i * 0.45));
-      const node = s.hls[i];
-      node.style.left = `${box[0] * scale}px`;
-      node.style.top = `${box[1] * scale}px`;
-      node.style.width = `${(box[2] - box[0]) * scale}px`;
-      node.style.height = `${(box[3] - box[1]) * scale}px`;
-      node.style.transform = `scaleX(${h})`;
-    });
-  });
-}
-
-scene(0, 6.5, (layer) => {
-  const a = el("div", "headline", layer); a.style.top = "330px";
-  const b = el("div", "sub", layer); b.style.top = "580px";
-  return { a: words(a, "The UN Treaty Series, in Lean 4."), b };
-}, (s, t) => {
-  reveal(s.a, t, 0.3, 0.12);
-  s.b.textContent = "16,206 treaties. 1946 to today.";
-  rise(s.b, t, 1.8);
-});
-
-const CODE = [
-  ['<span class="k">def</span> act_11549 : Act := {', 0],
-  ['  key := <span class="s">"UNTS 28607"</span>,', 0],
-  ['  title := <span class="s">"France and Nigeria: Agreement for the avoidance of..."</span>,', 0],
-  ['  sections := [art.1, art.2, ... art.30],', 0],
-  ['  internalRefs := [..., .mk <span class="s">"art.28"</span> <span class="s">"31"</span>, ...] }', 0],
-  ['', 0],
-  ['<span class="k">theorem</span> act_11549_internal :', 0],
-  ['    internalFaults act_11549 =', 0],
-  ['      [.mk <span class="s">"art.28"</span> <span class="s">"31"</span> <span class="f">.missingSection</span>] := <span class="k">by</span> decide', 0],
-];
-scene(6.5, 19, (layer) => {
-  el("div", "kicker", layer, "Lean");
-  const code = el("div", "code", layer);
-  const lines = CODE.map(([html]) => el("div", "", code, html));
-  const ok = el("div", "ok", layer, "✓  Checked by the Lean kernel");
-  return { lines, ok };
-}, (s, t) => {
-  s.lines.forEach((line, i) => {
-    const k = ease(span(t, 7.0 + i * 0.75, 7.4 + i * 0.75));
-    line.style.opacity = k;
-    line.style.transform = `translateX(${(1 - k) * -16}px)`;
-  });
-  rise(s.ok, t, 15.2);
-});
-
-scene(19, 26, (layer) => {
-  const a = el("div", "headline", layer); a.style.top = "300px";
-  const b = el("div", "headline", layer); b.style.top = "520px";
-  return { a: words(a, "AI is good at Lean."), b: words(b, "So I pointed it at treaties.") };
-}, (s, t) => {
-  reveal(s.a, t, 19.3, 0.12);
-  reveal(s.b, t, 22.4, 0.12);
-});
-
-scene(26, 31.5, (layer) => {
-  el("div", "kicker", layer, "United Nations Treaty Series");
-  const grid = el("div", "grid", layer);
-  const canvas = el("canvas", "", grid);
-  canvas.width = 1600; canvas.height = 560;
-  const count = el("div", "count", layer);
-  return { ctx: canvas.getContext("2d"), count };
-}, (s, t) => {
-  const total = 3224, cols = 124, cell = 1600 / cols;
-  const shown = Math.round(total * ease(span(t, 26.3, 30.3)));
-  s.ctx.clearRect(0, 0, 1600, 560);
-  s.ctx.fillStyle = "#141414";
-  for (let i = 0; i < shown; i++) {
-    const x = (i % cols) * cell, y = Math.floor(i / cols) * (cell * 1.6);
-    s.ctx.fillRect(x + 1.5, y + 1.5, cell - 3, cell * 1.6 - 3);
-  }
-  s.count.textContent = `${shown.toLocaleString("en-US")} volumes`;
-});
-
-scene(31.5, 38.5, (layer) => {
-  el("div", "kicker", layer, "One treaty, as data");
-  const left = el("div", "col", layer, "<h4>Articles it has</h4>");
-  const right = el("div", "col", layer, "<h4>Articles it cites</h4>");
-  left.style.left = "160px"; right.style.left = "1000px";
-  const lc = el("div", "chips", left), rc = el("div", "chips", right);
-  const has = Array.from({ length: 30 }, (_, i) => el("div", "chip", lc, String(i + 1)));
-  const cites = [29, 7, 14, 16, 15, 10, 18, 4, 31, 12].map((n) => el("div", n === 31 ? "chip bad" : "chip", rc, String(n)));
-  return { has, cites };
-}, (s, t) => {
-  s.has.forEach((c, i) => rise(c, t, 31.8 + i * 0.05, 20));
-  s.cites.forEach((c, i) => rise(c, t, 33.8 + i * 0.25, 20));
-});
-
-scene(38.5, 43.5, (layer) => {
-  el("div", "kicker", layer, "Running in the cloud");
-  const a = el("div", "headline", layer); a.style.top = "300px";
-  const bar = el("div", "bar", layer); const fill = el("div", "", bar);
-  const c = el("div", "sub", layer); c.style.top = "630px";
-  return { a: words(a, "About 15 minutes."), fill, c };
-}, (s, t) => {
-  reveal(s.a, t, 38.8, 0.12);
-  const k = ease(span(t, 39.3, 42.8));
-  s.fill.style.width = `${k * 100}%`;
-  s.c.textContent = `${Math.round(16206 * k).toLocaleString("en-US")} of 16,206 treaties`;
-});
-
-scene(43.5, 50, (layer) => {
-  const f = el("div", "funnel", layer);
-  const rows = [[16206, "treaties"], [8171, "read cleanly enough to check"], [37342, "cross-references checked by Lean"], [8, "point at articles that don't exist"]]
-    .map(([n, label], i) => {
-      const row = el("div", i === 3 ? "row last" : "row", f);
-      const num = el("div", "num", row, "0");
-      el("div", "lab", row, label);
-      return { row, num, n };
-    });
-  return { rows };
-}, (s, t) => {
-  s.rows.forEach((r, i) => {
-    const a = 43.7 + i * 1.3;
-    rise(r.row, t, a, 30);
-    r.num.textContent = Math.round(r.n * ease(span(t, a, a + 0.9))).toLocaleString("en-US");
-  });
-});
-
-scene(50, 54.5, (layer) => {
-  el("div", "kicker", layer, "France and Nigeria, tax treaty, 1990");
-  const row = el("div", "boxes", layer);
-  const boxes = Array.from({ length: 31 }, (_, k) => {
-    const i = k + 1;
-    const box = el("div", i === 31 ? "box ghost" : "box", row, String(i));
-    box.style.left = `${(i - 1) * 51}px`;
-    return box;
-  });
-  return { boxes, arrow: el("div", "arrow", layer), head: el("div", "arrowhead", layer) };
-}, (s, t) => {
-  s.boxes.forEach((box, i) => {
-    const k = spring(span(t, 50.2 + i * 0.04, 50.7 + i * 0.04));
-    box.style.opacity = i === 30 ? ease(span(t, 53.0, 53.5)) : k;
-    box.style.transform = `translateY(${(1 - k) * 30}px)`;
-    box.style.background = i === 27 && t > 51.8 ? "#ffd23f" : "";
-  });
-  const from = 160 + 27 * 51 + 22, to = 160 + 30 * 51 + 22, k = ease(span(t, 52.0, 53.1));
-  s.arrow.style.left = `${from}px`;
-  s.arrow.style.width = `${(to - from) * k}px`;
-  s.head.style.left = `${from + (to - from) * k - 6}px`;
-  s.head.style.opacity = k > 0.02 ? 1 : 0;
-});
-cardScene(54.5, 57.5, "28607-en", "UNTS 28607 · English");
-cardScene(57.5, 60, "28607-fr", "UNTS 28607 · French");
-
-scene(60, 65, (layer) => {
-  el("div", "kicker", layer, "Berne, 14 January 1957");
-  const l = el("div", "pair", layer, "<h3>Income convention</h3><p>Denmark and Switzerland</p><div class='big'>14 articles</div>");
-  const r = el("div", "pair", layer, "<h3>Inheritance convention</h3><p>Denmark and Switzerland</p><div class='big'>8 articles</div>");
-  l.style.left = "160px"; r.style.left = "1060px";
-  return { l, r };
-}, (s, t) => { rise(s.l, t, 60.3, 50); rise(s.r, t, 61.6, 50); });
-cardScene(65, 69.5, "4161-en", "UNTS 4161 · UN English translation · 8 articles");
-cardScene(69.5, 74, "4160-en", "UNTS 4160 · the 14-article treaty it was copied from");
-cardScene(74, 78.5, "4161-da", "UNTS 4161 · signed Danish text");
-
-scene(78.5, 87.5, (layer) => {
-  const left = el("div", "list", layer, "<h4>5 in signed texts</h4>");
-  const right = el("div", "list", layer, "<h4 class='red'>3 in UN translations</h4>");
-  left.style.left = "160px"; right.style.left = "1000px";
-  const a = ["France and Nigeria, 1990", "USSR and Malaysia, 1987", "Brazil and Portugal, 2000", "PAHO and Saint Lucia, 1981", "EUROFISH, 2000"].map((x) => el("li", "", left, x));
-  const b = ["Denmark and Switzerland, 1957", "Belgium and Sweden, 1991", "Nordic tax convention, 1996"].map((x) => el("li", "", right, x));
-  return { a, b, lh: left.firstChild, rh: right.firstChild };
-}, (s, t) => {
-  rise(s.lh, t, 78.7); s.a.forEach((n, i) => rise(n, t, 79.2 + i * 0.3, 20));
-  rise(s.rh, t, 82.6); s.b.forEach((n, i) => rise(n, t, 83.1 + i * 0.3, 20));
-});
-
-scene(87.5, 100, (layer) => {
-  const a = el("div", "headline", layer); a.style.top = "250px";
-  const url = el("div", "url", layer, "github.com/aperswal/lean-treaty-law");
-  const lic = el("div", "license", layer, "Open source · Apache 2.0");
-  return { a: words(a, "Help me check the rest."), url, lic };
-}, (s, t) => {
-  reveal(s.a, t, 87.8, 0.12);
-  rise(s.url, t, 93.5);
-  rise(s.lic, t, 95.0);
-});
-
-window.seek = async (t) => {
-  for (const s of scenes) {
-    const on = t >= s.a - 0.01 && t <= s.b + 0.01;
-    s.layer.style.display = on ? "block" : "none";
-    if (!on) continue;
-    const k = Math.min(ease(span(t, s.a, s.a + 0.35)), s.b >= window.DURATION ? 1 : 1 - ease(span(t, s.b - 0.35, s.b)));
-    s.layer.style.opacity = k;
-    s.draw(s.state, t);
-  }
-};
-window.ready = Promise.all([...document.images].map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })));
-window.seek(0);
-</script>
+<script src="vo-audio.js"></script>
+<script src="vo-kit.js"></script>
+<script src="vo.js"></script>
+<script src="vo-cases.js"></script>
 </body>
 </html>

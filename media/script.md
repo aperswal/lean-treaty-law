@@ -1,21 +1,18 @@
-# Voiceover script
+# Script
 
-Read over `media/lean-treaty-law-vo.mp4` (100 seconds, silent). Each line starts at its timestamp.
+Rows marked camera are recorded on camera. Rows marked voiceover are recorded audio, cut to the last take of each line, and play over the visuals in `vo-clips/`.
 
-| Time | On screen | Say |
+| Row | Type | Line |
 |---|---|---|
-| 0:00 | "The UN Treaty Series, in Lean 4." | My name is Aditya, and I checked every treaty in the UN Treaty Series using Lean 4. |
-| 0:06 | Lean code for the France and Nigeria treaty | Lean is a programming language mathematicians use to verify their theorems. You write a problem in a form a computer can check, and if Lean accepts it, it's true. |
-| 0:19 | "AI is good at Lean." | As it turns out, AI is really good at writing Lean. So I pointed it at treaties. |
-| 0:26 | Grid filling to 3,224 volumes | The UN has published every treaty registered with it since 1946. That's 3,224 volumes of scans. |
-| 0:31 | Articles it has, articles it cites | I turned each treaty into data: which articles it has, and which articles it cites. |
-| 0:38 | Progress bar, "About 15 minutes" | The whole check runs in the cloud in about fifteen minutes. |
-| 0:43 | Funnel: 16,206 to 8 | Lean checked thirty-seven thousand cross-references. Eight point at articles that don't exist. |
-| 0:50 | 30 boxes, arrow to a missing 31 | France and Nigeria's 1990 tax treaty says the extension ends under Article 31. |
-| 0:54 | English scan, then French scan | The treaty has 30 articles. The French copy says 31 too. |
-| 1:00 | Two Berne treaties, 14 and 8 articles | In 1957, Denmark and Switzerland signed two tax treaties on the same day. One has 14 articles. One has 8. |
-| 1:05 | UN English translation scan | The UN's English translation of the short one cites article 14. |
-| 1:09 | The 14-article treaty scan | The translator copied the sentence from the long one. |
-| 1:14 | Signed Danish scan | The signed Danish text says article 8. |
-| 1:18 | 5 signed, 3 UN translations | Five of the errors are in treaties governments signed. Three are in the UN's own translations, which is the version most people read. |
-| 1:27 | Repo link, Apache 2.0 | If you're a lawyer, a translator, or you work on Lean, help me check the treaties my parser couldn't read yet. It's open source under Apache 2.0. Link below. |
+| 1 | camera | My name is Aditya. I went through every treaty the United Nations has published since 1946, looking for mistakes. I found treaties that refer to articles they don't have, and treaties that say different things depending on which language you read. |
+| 2 | voiceover | Countries that sign a treaty are required to register it with the UN, so anyone in the world can read it. The UN publishes every registered treaty in a set of volumes called the United Nations Treaty Series. Each treaty is printed in the languages it was signed in, plus English and French translations made by the UN. There are 3,224 volumes going back to 1946, and I went through all of them. |
+| 3 | voiceover | A treaty is split into numbered articles, and the articles often refer to each other. A rule might say it applies subject to paragraph 4 of Article 21. That only works if Article 21 actually has a paragraph 4. If it doesn't, the rule refers to text that doesn't exist, and the countries can argue about what it was supposed to mean. |
+| 4 | camera | People have already checked US, Canadian and Indian laws for these kinds of mistakes. I wanted to see if treaties have them too. |
+| 5 | voiceover | So I wrote a program that reads each treaty and makes two lists. The first list has every article the treaty contains. The second has every article the treaty refers to. Then a separate tool checks each reference against the first list, one by one, and flags any that don't match. |
+| 6 | voiceover | It checked 8,171 treaties, which contain 37,342 references. |
+| 7 | camera | Eight of those references point to an article or paragraph the treaty doesn't have. I opened each one on the original scanned page, compared it with the other languages, and all eight are real mistakes. Here are two of them. |
+| 8 | voiceover | In 1990, France and Nigeria signed a tax treaty. A tax treaty decides which country gets to tax a person or a business, so nobody pays tax twice on the same money. Article 28 lets France apply the treaty to its overseas territories too. It says that if the treaty is ended using Article 31, it also stops applying in those territories. But the treaty only has 30 articles. There is no Article 31, in English or in French. So if the treaty is ever ended, businesses in those territories can't be sure whether it still covers them. |
+| 9 | voiceover | In 1957, Denmark and Switzerland signed two tax treaties on the same day. One covers income and has 14 articles. The other covers inheritance and has 8. The inheritance treaty says that ending it under article 8 also ends it in any territory it was extended to. That's what the signed Danish and German texts say. But the UN's English translation says article 14, because the translator copied that sentence from the income treaty. So someone reading the English would look for an article 14 that the inheritance treaty doesn't have. |
+| 10 | camera | A lot of treaties are signed in two or more languages, and every one of those versions is legally binding. So I also compared the languages against each other, looking for places where the numbers don't match. |
+| 11 | voiceover | Tax treaties usually have a rule for people who work abroad for part of the year. If you stay under a set number of days, and a couple of other conditions are met, only your home country taxes your pay. Venezuela and the Czech Republic signed a tax treaty in English and Spanish, and both versions count. The English sets that limit at 153 days. The Spanish sets it at 183. So a Czech engineer who works 170 days in Venezuela owes Venezuelan tax under the English version, and none under the Spanish. |
+| 12 | camera | There could be more mistakes like these. All the code is open source, and the link is below. If you're a lawyer or a translator, I'd love your help checking the rest. |
