@@ -44,7 +44,7 @@ S(4, (L) => {
     arrow: el("div", "arrow", row),
   };
 }, (s, t, g) => {
-  const cut = [g.a - 0.4, T(4, "Article"), T(4, "But"), T(4, "English"), T(4, "So"), end(4)];
+  const cut = [g.a - 0.4, T(4, "Article"), T(4, "But"), T(4, "There"), T(4, "So"), end(4)];
   drawMap(s.map, t, cut[0], cut[1]);
   shot(s.b, t, cut[1], cut[2]);
   drawDoc(s.en, t, cut[1], T(4, "It"), T(4, "31"));
@@ -59,7 +59,7 @@ S(4, (L) => {
   s.arrow.style.left = `${27 * 51 + 22}px`;
   s.arrow.style.width = `${3 * 51 * k}px`;
   shot(s.d, t, cut[3], cut[4]);
-  drawDoc(s.fr, t, cut[3], cut[3] + 0.4, T(4, "French"));
+  drawDoc(s.fr, t, cut[3], cut[3] + 0.4, cut[3] + 0.9);
   drawMap(s.back, t, cut[4], cut[5]);
 });
 
@@ -115,7 +115,7 @@ S(6, (L) => {
   shot(s.c, t, cut[2], cut[3]);
   drawDoc(s.en, t, cut[2], cut[2] + 0.4, T(6, "153"));
   shot(s.d, t, cut[3], cut[4]);
-  drawDoc(s.es, t, cut[3], cut[3] + 0.4, T(6, "183"));
+  drawDoc(s.es, t, cut[3], cut[3] + 0.4, cut[3] + 0.9);
   shot(s.e, t, cut[4], cut[5]);
   rise(s.title, t, cut[4]);
   s.bar.marks.forEach((m, k) => { const a = cut[4] + 0.3 + k * 0.4; m.tick.style.opacity = ease(span(t, a, a + 0.4)); m.lab.style.opacity = ease(span(t, a, a + 0.4)); });

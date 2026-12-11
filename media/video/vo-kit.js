@@ -85,6 +85,7 @@ function ring(parent) {
 }
 function drawRing(rg, t, a) {
   const k = a === null ? 0 : ease(span(t, a, a + 0.55));
+  rg.path.style.strokeDasharray = k > 0.995 ? "none" : "1 1";
   rg.path.style.strokeDashoffset = 1 - k;
   rg.svg.style.opacity = k > 0.01 ? 1 : 0;
 }
@@ -111,12 +112,15 @@ function drawDoc(d, t, a, hlAt, ringAt = null) {
     h.style.height = pct(box[3] - box[1], nh);
     h.style.transform = `scaleX(${ease(span(t, hlAt + i * 0.35, hlAt + 0.5 + i * 0.35))})`;
   });
-  const last = d.boxes[d.boxes.length - 1] || [0, 0, 0, 0];
+  const bx = d.boxes.length ? [d.boxes[0]] : [[0, 0, 0, 0]];
+  const x0 = Math.min(...bx.map((b) => b[0])), y0 = Math.min(...bx.map((b) => b[1]));
+  const x1 = Math.max(...bx.map((b) => b[2])), y1 = Math.max(...bx.map((b) => b[3]));
+  const px = 30 + 0.06 * (x1 - x0), py = 16 + 0.45 * (y1 - y0);
   const s = d.rg.svg.style;
-  s.left = pct(last[0] - 34, nw);
-  s.top = pct(last[1] - 9, nh);
-  s.width = pct(last[2] - last[0] + 68, nw);
-  s.height = pct(last[3] - last[1] + 18, nh);
+  s.left = pct(x0 - px, nw);
+  s.top = pct(y0 - py, nh);
+  s.width = pct(x1 - x0 + 2 * px, nw);
+  s.height = pct(y1 - y0 + 2 * py, nh);
   drawRing(d.rg, t, ringAt);
 }
 function shot(node, t, a, b) {
@@ -149,7 +153,7 @@ function caption(t) {
   const list = chunks(words);
   const when = (x) => p.a + (x / words.length) * (p.b - p.a);
   const c = list.find((x, k) => t < when(x.to) || k === list.length - 1);
-  const start = when(c.from), key = `${p.from + c.from}`;
+  const start = when(c.from), key = `${seg.a}:${p.from + c.from}`;
   if (key !== capKey) {
     capKey = key;
     cap.innerHTML = words.slice(c.from, c.to).map((w) => `<span class="${/\d/.test(w) ? "y" : ""}">${w}</span>`).join(" ");
