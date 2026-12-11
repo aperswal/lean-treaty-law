@@ -1,107 +1,99 @@
-# Eight treaties that cite text that isn't there
+# Mistakes I found in the UN Treaty Series
 
-In 1990, France and Nigeria signed a tax treaty. Article 28 lets France extend it to its overseas territories, and says the extension ends if the treaty is denounced "under Article 31". The treaty has 30 articles.
+I checked every treaty in the UN Treaty Series and found 8 references that point to articles or paragraphs that don't exist. I also found 5 treaties whose language versions set different numbers for the same rule, including a tax treaty that says 153 days in English and 183 days in Spanish.
+
+The clearest case is a tax treaty that France and Nigeria signed in 1990. Article 28 lets France extend the treaty to its overseas territories, and it ends that extension if the treaty is denounced "under Article 31". The treaty has 30 articles.
 
 ![Article 28(2) of UNTS 28607 in English, citing Article 31](media/figures/28607-en.png)
 
-The French text, which is equally authentic, says the same thing:
+The French text is equally binding, and it cites Article 31 too.
 
 ![The French text of the same paragraph, citing l'article 31](media/figures/28607-fr.png)
 
-The termination clause is Article 30, the last article in the treaty:
+The article that ends the treaty is Article 30, which is also the last article.
 
 ![Article 30, Termination, the last article of UNTS 28607](media/figures/28607-end.png)
 
-I found this one, and seven more like it, by checking every treaty in the United Nations Treaty Series with Lean, a proof checker.
+The UN has published every treaty registered with it since 1946, in 3,224 volumes of scanned pages. People read these treaties one at a time, so a reference to a missing article gets caught only when a reader stops to look it up. This matters because a broken reference leaves the person applying the treaty to guess which rule the drafters meant.
+
+So I built a program that reads every treaty in the series and checks each reference against the articles the treaty has. Out of 8,171 treaties and 37,342 references, 8 references point at nothing.
 
 ![16,206 treaties, 8,171 checked, 37,342 references, 8 that point at nothing](media/figures/funnel.svg)
 
-The 80-second version: [media/lean-treaty-law.mp4](media/lean-treaty-law.mp4).
+## How I checked them
 
-## How the check works
+A treaty refers to its own parts in sentences like "subject to paragraph 4 of Article 21", and that sentence works only if Article 21 has a paragraph 4. My program records which articles and paragraphs each treaty has and which ones it cites. Lean, a program that checks mathematical proofs, then confirms the list of references in each treaty that point at nothing.
 
-A treaty is full of sentences like "subject to paragraph 4 of Article 21". That sentence works only if Article 21 has a paragraph 4.
+Reading the scanned pages correctly took most of the work. English and French sit on facing pages, UN footnotes are mixed into the treaty text, and the text recognition reads "II" as "11". A misread page looks the same as a drafting error, so the program skips any treaty it might have misread. It checks a treaty only when it found every article from 1 to the last, the treaty ends in its signature block, the treaty doesn't amend another treaty, and every article a UN footnote mentions is there. It also skips references to other documents, such as "Article 59 of CIV" and "the said Agreement".
 
-So I turned each treaty into data: which articles and paragraphs it has, and which ones it cites. Each treaty becomes a value in Lean. A theorem lists the references that point at nothing, and Lean's kernel proves it. All 78 Lean files pass.
-
-The proof is the easy part. The hard part is reading 3,224 volumes of scanned paper correctly. English and French sit on facing pages, UN footnotes are mixed into the text, and OCR turns "II" into "11". A misread page looks exactly like a drafting error, so the parser stays quiet when it is unsure. It checks a treaty only when it found every article from 1 to the last, the treaty ends in its signature block, it does not amend another treaty, and every article a UN footnote mentions is there.
-
-It also sets aside any citation that points at another instrument: "Article 59 of CIV", "Decree No. 535 of 1980, Article 38", "the said Agreement", "its article 18".
-
-That left 8,171 treaties and 37,342 references. Lean found 8 that point at nothing. I read all 8 against the scanned pages and the other language versions printed beside them. All 8 are real.
-
-Getting there took several rounds. The first full run flagged 67 references. I read each one, found what the parser got wrong, and wrote a rule and a test for it. Twenty-five came from one sentence in the OECD model tax convention, "Except where the provisions of Article 9, paragraph 7 of Article 11...", which a naive parser reads as "Article 9, paragraph 7". Another nine came from UN footnotes naming an article the parser had missed.
+The first full run flagged 67 references. I read each one, found what the program got wrong, and added a rule and a test for it. One sentence in the OECD model tax convention caused 25 of them, because "Except where the provisions of Article 9, paragraph 7 of Article 11" reads as "Article 9, paragraph 7" when the program looks only at neighbouring words. UN footnotes that name an article the program had missed caused 9 more. After those fixes, 8 references were left. I read all 8 against the scanned pages and the other language versions printed beside them, and all 8 are errors in the text.
 
 ## The sister treaty
 
-On 14 January 1957, Denmark and Switzerland signed two tax conventions in Berne. The income convention, UNTS 4160, has 14 articles. Its article 11 lets Denmark extend it to the Faroe Islands and Greenland, and ends that extension on "denunciation of this Convention under article 14 hereof". That is correct. Article 14 is the denunciation article.
+On 14 January 1957, Denmark and Switzerland signed two tax conventions in Berne. The income convention, UNTS 4160, has 14 articles. Its article 11 lets Denmark extend the convention to the Faroe Islands and Greenland, and ends that extension on "denunciation of this Convention under article 14 hereof", which is correct because article 14 is the denunciation article.
 
 ![UNTS 4160, the income convention, citing article 14](media/figures/4160-en.png)
 
-The inheritance convention, UNTS 4161, has 8 articles. Its article 6 says the same thing, word for word, article 14 included.
+The inheritance convention, UNTS 4161, has 8 articles, but its article 6 repeats the same sentence word for word, including article 14.
 
 ![UNTS 4161, the inheritance convention, citing article 14](media/figures/4161-en.png)
 
-The authentic texts are Danish and German. The Danish says "artikel 8, stykke 2", article 8, paragraph 2. The German says "Artikel 8, Absatz 2".
+The signed texts of the inheritance convention are in Danish and German, and both cite article 8, paragraph 2. The Danish says "artikel 8, stykke 2" and the German says "Artikel 8, Absatz 2".
 
 ![The Danish text of UNTS 4161, citing artikel 8, stykke 2](media/figures/4161-da.png)
 
-The signed treaty is right. The UN's English translation copied the sentence from the sister treaty and kept its number. The UN's French translation has the same mistake.
+So the signed treaty is correct, and the error is in the UN's English translation, which copied the sentence from the sister treaty and kept its article number. The UN's French translation has the same error.
 
-The same English translation has a second error that Lean can't see. Article 1, paragraph 5 says "Except as provided in article 5 hereof". The Danish and German say article 6. An article 5 exists, so the reference is wrong but still points at something. A structural proof can't catch that. Only reading can.
+## The other six
 
-## All eight
+Four of the other six errors are in texts that governments signed, and two are in the UN's English translations.
 
-Five errors are in texts governments signed.
-
-| Treaty | The text says | The problem |
-|---|---|---|
-| UNTS 28607, France and Nigeria, 1990 | "under Article 31" | 30 articles, in English and French |
-| UNTS 26712, USSR and Malaysia, 1987 | "paragraph 4 of Article 21" | Article 21 has 3 paragraphs, in English and Malay |
-| UNTS 38005, Brazil and Portugal, 2000 | "article 2 (3) (b)" | Article 2 has 2 paragraphs, in Portuguese and the UN's English |
-| UNTS 21317, PAHO and Saint Lucia, 1981 | "article IV, paragraph 4" | Article IV has 3 paragraphs, in English, the only language |
-| UNTS 38415, EUROFISH, 2000 | "Article 7, paragraph 12" | Article 7 has 11 paragraphs in English and 12 in French |
-
-Three errors are in the UN's own English translations. The authentic texts are right.
-
-| Treaty | The translation says | The authentic texts say |
-|---|---|---|
-| UNTS 4161, Denmark and Switzerland, 1957 | "article 14" | article 8 (Danish, German) |
-| UNTS 36304, Belgium and Sweden, 1991 | "article 12, paragraph 6" | paragraph 5 (French, Swedish) |
-| UNTS 40316, Nordic tax convention, 1996 | "article 6, paragraph 6" | article 10, paragraph 6 (Norwegian, Swedish) |
-
-**USSR and Malaysia.** Article 11(7) exempts film rentals from Malaysian tax "subject to paragraph 4 of Article 21". Article 21 has three paragraphs, and the third is the one about film-hire duty. The Malay text says "perenggan 4 Perkara 21".
+The 1987 tax treaty between the USSR and Malaysia, UNTS 26712, exempts film rentals from Malaysian tax in Article 11(7) "subject to paragraph 4 of Article 21". Article 21 has 3 paragraphs, and the third covers the film-hire duty. The signed Malay text says "perenggan 4 Perkara 21" as well, so the error is in both signed languages.
 
 ![UNTS 26712 in English](media/figures/26712-en.png)
+
 ![UNTS 26712 in Malay](media/figures/26712-ms.png)
 
-**Brazil and Portugal.** The protocol defines the Portuguese local tax "with reference to article 2 (3) (b)". Article 2 has two paragraphs, and the tax is listed in paragraph 1(b). The Portuguese original says the same wrong thing, "Artigo 2º, nº 3, alínea b)", while elsewhere the same convention cites the right place, "alínea b) do nº 1 do Artigo 2º".
+The 2000 tax convention between Brazil and Portugal, UNTS 38005, defines the Portuguese local tax in its protocol "with reference to article 2 (3) (b)". Article 2 has 2 paragraphs, and the tax is listed in paragraph 1(b). The Portuguese original has the same error, "Artigo 2º, nº 3, alínea b)", although another part of the same convention cites the correct place, "alínea b) do nº 1 do Artigo 2º".
 
 ![UNTS 38005 in English](media/figures/38005-en.png)
+
 ![UNTS 38005 in Portuguese](media/figures/38005-pt.png)
 
-**PAHO and Saint Lucia.** This agreement covers emergency health help after a natural disaster. Article VII has PAHO staff giving advice "in accordance with article IV, paragraph 4". Article IV has three paragraphs. Article V, paragraph 4, about PAHO's staff, is the likely target.
+The 1981 agreement between the Pan American Health Organization and Saint Lucia, UNTS 21317, covers emergency health help after a natural disaster. Article VII has the organization's staff give advice "in accordance with article IV, paragraph 4", but Article IV has 3 paragraphs. The agreement exists only in English, and Article V, paragraph 4, which covers the organization's staff, is the likely target.
 
 ![UNTS 21317](media/figures/21317-en.png)
 
-**EUROFISH.** Article 9 invites observers under "the Rules of Procedure adopted under Article 7, paragraph 12". In French, Article 7 has 12 paragraphs and the twelfth adopts the Rules of Procedure. The English prints two of those paragraphs as one, so it has 11.
+The 2000 agreement that set up EUROFISH, UNTS 38415, invites observers in Article 9 under "the Rules of Procedure adopted under Article 7, paragraph 12". The French text of Article 7 has 12 paragraphs, and the twelfth adopts the Rules of Procedure. The English text prints 2 of those paragraphs as one, so its Article 7 ends at paragraph 11.
 
 ![UNTS 38415](media/figures/38415-en.png)
 
-**Belgium and Sweden.** The UN's English says "article 12, paragraph 6". Article 12 has five paragraphs. The French says "paragraphe 5" and the Swedish says "punkt 5".
+The 1991 convention between Belgium and Sweden, UNTS 36304, cites "article 12, paragraph 6" in the UN's English translation. Article 12 has 5 paragraphs, and the signed French and Swedish texts say paragraph 5, "paragraphe 5" and "punkt 5".
 
 ![UNTS 36304 in English](media/figures/36304-en.png)
+
 ![UNTS 36304 in French](media/figures/36304-fr.png)
 
-**The Nordic convention.** The UN's English says interest excludes "dividends under article 6, paragraph 6". Article 6 is about income from land. The Norwegian and Swedish say article 10, the dividends article.
+The 1996 Nordic tax convention, UNTS 40316, excludes "dividends under article 6, paragraph 6" from interest in the UN's English translation. Article 6 covers income from land, and the signed Norwegian and Swedish texts point to article 10, which covers dividends.
 
 ![UNTS 40316 in English](media/figures/40316-en.png)
+
 ![UNTS 40316 in Swedish](media/figures/40316-sv.png)
 
-## Limits
+## When the languages disagree
 
-Lean proves a reference points at nothing. It can't prove a reference points at the right thing, as the "article 5" in the Danish convention shows. About half the treaties failed the parser's rules and weren't checked, so 8 is a floor.
+A treaty signed in two languages has two texts that are equally binding, so I also compared the numbers in each treaty's language versions.
 
-The UN prints the authentic texts beside its translations, and the translations aren't the law. They are what most people read.
+The income tax treaty between Venezuela and the Czech Republic, UNTS 39779, decides in Article 15 when someone working in the other country pays tax there. The English text keeps a worker taxed only at home if they spend no more than 153 days in the other country in any 12 months, and the Spanish text says 183 days. Both texts are binding.
 
-The code, the proofs and every result file are in this repo. `results/faults.csv` lists the 8.
+![UNTS 39779-en](media/figures/39779-en.png)
+
+![UNTS 39779-es](media/figures/39779-es.png)
+
+So a Czech engineer who works 170 days in Venezuela can be taxed in Venezuela under the English text and not under the Spanish text.
+
+Four more treaties set different numbers in different languages. Article 14 of the 1974 Code of Conduct for Liner Conferences says 10 months in English and 12 months in French, and both texts are binding. The other three differences are in the UN's French translations. Article 7 of the 2002 defence agreement between Estonia and Turkey says 70 days where the English says 7. Article 9 of the 1989 treaty between Australia and Portugal on help in criminal cases says 30 days where the English says 45, and Article 4 of the 1984 visa agreement between Bulgaria and Ghana says 90 days where the English says 80.
+
+The language versions also point to different articles in 15 more places, including in the ECOWAS Revised Treaty and the UN Convention on the Limitation Period in the International Sale of Goods. All 78 Lean proof files pass, and every result is public.
+
+- Code, proofs and results: [github.com/aperswal/lean-treaty-law](https://github.com/aperswal/lean-treaty-law)
