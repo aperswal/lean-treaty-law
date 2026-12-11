@@ -58,6 +58,19 @@
   .bar .who { position: absolute; top: 14px; width: 54px; height: 54px; margin-left: -27px; border-radius: 50%; background: var(--navy); }
   .barlab { font-family: Georgia, serif; font-size: 40px; white-space: nowrap; }
   .para .ring { left: -24px; top: -24px; width: calc(100% + 48px); height: calc(100% + 48px); }
+  .thumb { padding: 8px; }
+  .thumb .tape { width: 70px; height: 20px; margin-left: -35px; top: -10px; }
+  .stamp.ok { border-color: var(--navy); color: var(--navy); }
+  .num.big { font-size: 260px; width: auto; color: var(--red); }
+  .vs { font-family: Georgia, serif; font-size: 120px; color: var(--red); }
+  .cam { position: absolute; inset: 0; transform-origin: 50% 55%; }
+  .cam > * { position: absolute; }
+  .sig { position: absolute; overflow: visible; }
+  .sig path { fill: none; stroke: #1b2a4a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; }
+  .spine { width: 70px; height: 300px; background: var(--navy); color: #f3e7c4; border: 3px solid #12233b; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 18px 0; font-family: Georgia, serif; font-size: 22px; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3); }
+  .spine span { font-size: 34px; }
+  .strip.lang { font-size: 54px; background: var(--hi); }
+  .sweep { position: absolute; top: 0; bottom: 0; width: 200px; background: linear-gradient(90deg, transparent, rgba(255, 210, 63, 0.55), transparent); mix-blend-mode: multiply; }
   #grain { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 5; mix-blend-mode: multiply; opacity: 0.22; pointer-events: none; }
   #cap { position: absolute; left: 0; right: 0; bottom: 64px; z-index: 6; text-align: center; font-weight: 800; font-size: 66px; color: #fff; transform-origin: 50% 100%;
     text-shadow: 0 0 3px #000, 3px 3px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 0 4px 0 #000, 0 -4px 0 #000, 4px 0 0 #000, -4px 0 0 #000, 0 10px 22px rgba(0, 0, 0, 0.35); }
@@ -71,5 +84,6 @@
 <script src="vo-kit.js"></script>
 <script src="vo.js"></script>
 <script src="vo-cases.js"></script>
+<script src="vo-more.js"></script>
 </body>
 </html>

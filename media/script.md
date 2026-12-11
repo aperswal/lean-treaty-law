@@ -4,7 +4,7 @@ Rows marked camera are recorded on camera. Rows marked voiceover are recorded au
 
 | Row | Type | Line |
 |---|---|---|
-| 1 | camera | My name is Aditya. I went through every treaty the United Nations has published since 1946, looking for mistakes. I found treaties that refer to articles they don't have, and treaties that say different things depending on which language you read. |
+| 1 | camera | My name is Adi. I went through every treaty the United Nations has published since 1946, looking for mistakes. I found treaties that refer to articles they don't have, and treaties that say different things depending on which language you read. |
 | 2 | voiceover | Countries that sign a treaty are required to register it with the UN, so anyone in the world can read it. The UN publishes every registered treaty in a set of volumes called the United Nations Treaty Series. Each treaty is printed in the languages it was signed in, plus English and French translations made by the UN. There are 3,224 volumes going back to 1946, and I went through all of them. |
 | 3 | voiceover | A treaty is split into numbered articles, and the articles often refer to each other. A rule might say it applies subject to paragraph 4 of Article 21. That only works if Article 21 actually has a paragraph 4. If it doesn't, the rule refers to text that doesn't exist, and the countries can argue about what it was supposed to mean. |
 | 4 | camera | People have already checked US, Canadian and Indian laws for these kinds of mistakes. I wanted to see if treaties have them too. |

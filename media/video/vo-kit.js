@@ -31,6 +31,7 @@ function timeline() {
   window.SEGMENTS = SEG.map((s) => ({ a: s.a, b: s.b, row: s.row }));
   window.DURATION = window.VO.duration;
 }
+const R = (row) => SEG.findIndex((s) => s.row === row);
 function at(seg, idx) {
   const p = seg.pieces.find((x) => idx < x.to);
   return p.a + ((idx - p.from) / (p.to - p.from)) * (p.b - p.a);
@@ -131,6 +132,7 @@ function shot(node, t, a, b) {
 function S(i, build, draw) {
   const layer = el("div", "layer");
   scenes.push({ i, layer, st: build(layer), draw });
+  scenes.sort((x, y) => x.i - y.i);
 }
 function chunks(words) {
   const out = [];

@@ -26,7 +26,7 @@ function dayBar(parent, marks) {
   };
 }
 
-S(4, (L) => {
+S(R(8), (L) => {
   const [b, c, d] = [0, 1, 2].map(() => el("div", "shot", L));
   const row = put(el("div", "boxes", c), 960, 560);
   return {
@@ -44,10 +44,10 @@ S(4, (L) => {
     arrow: el("div", "arrow", row),
   };
 }, (s, t, g) => {
-  const cut = [g.a - 0.4, T(4, "Article"), T(4, "But"), T(4, "There"), T(4, "So"), end(4)];
+  const cut = [g.a - 0.4, T(R(8), "Article"), T(R(8), "But"), T(R(8), "There"), T(R(8), "So"), end(R(8))];
   drawMap(s.map, t, cut[0], cut[1]);
   shot(s.b, t, cut[1], cut[2]);
-  drawDoc(s.en, t, cut[1], T(4, "It"), T(4, "31"));
+  drawDoc(s.en, t, cut[1], T(R(8), "It"), T(R(8), "31"));
   shot(s.c, t, cut[2], cut[3]);
   rise(s.title, t, cut[2]);
   rise(s.row, t, cut[2], 20);
@@ -63,7 +63,7 @@ S(4, (L) => {
   drawMap(s.back, t, cut[4], cut[5]);
 });
 
-S(5, (L) => {
+S(R(9), (L) => {
   const [b, c, d] = [0, 1, 2].map(() => el("div", "shot", L));
   return {
     map: mapShot(L, "map-dk-ch", "60% 50%", [["Denmark", 1420, 500, -2], ["Switzerland", 1450, 790, 2]], "Berne · 14 January 1957"),
@@ -78,19 +78,19 @@ S(5, (L) => {
     copied: strip(d, "Copied from the income treaty", 1500, 525, -3, "strip redline"),
   };
 }, (s, t, g) => {
-  const cut = [g.a - 0.4, T(5, "One"), T(5, "inheritance", 1), T(5, "But"), end(5)];
+  const cut = [g.a - 0.4, T(R(9), "One"), T(R(9), "inheritance", 1), T(R(9), "But"), end(R(9))];
   drawMap(s.map, t, cut[0], cut[1]);
   shot(s.b, t, cut[1], cut[2]);
-  rise(s.inc, t, T(5, "income"), 50);
-  rise(s.inh, t, T(5, "inheritance"), 50);
+  rise(s.inc, t, T(R(9), "income"), 50);
+  rise(s.inh, t, T(R(9), "inheritance"), 50);
   shot(s.c, t, cut[2], cut[3]);
-  drawDoc(s.da, t, cut[2], T(5, "ending"), T(5, "8", 1));
+  drawDoc(s.da, t, cut[2], T(R(9), "ending"), T(R(9), "8", 1));
   shot(s.d, t, cut[3], cut[4]);
-  s.docs.forEach((d, k) => drawDoc(d, t, cut[3] + k * 0.3, cut[3] + 0.5, T(5, "14", 1) + k * 0.3));
-  rise(s.copied, t, T(5, "copied"));
+  s.docs.forEach((d, k) => drawDoc(d, t, cut[3] + k * 0.3, cut[3] + 0.5, T(R(9), "14", 1) + k * 0.3));
+  rise(s.copied, t, T(R(9), "copied"));
 });
 
-S(6, (L) => {
+S(R(11), (L) => {
   const [a, c, d, e] = [0, 1, 2, 3].map(() => el("div", "shot", L));
   return {
     a, c, d, e,
@@ -105,27 +105,25 @@ S(6, (L) => {
     free: strip(e, "Not taxed there under the Spanish version", 960, 885, 0, "strip redline"),
   };
 }, (s, t, g) => {
-  const cut = [g.a - 0.4, T(6, "Venezuela"), T(6, "English", 1), T(6, "Spanish", 1), T(6, "So"), end(6)];
+  const cut = [g.a - 0.4, T(R(11), "Venezuela"), T(R(11), "English", 1), T(R(11), "Spanish", 1), T(R(11), "So"), end(R(11))];
   shot(s.a, t, cut[0], cut[1]);
   rise(s.rule, t, cut[0] + 0.4);
-  s.ruleBar.fill.style.width = s.ruleBar.x(120 * ease(span(t, T(6, "If"), T(6, "If") + 1.5)));
-  s.ruleBar.marks.forEach((m) => { m.tick.style.opacity = ease(span(t, T(6, "If"), T(6, "If") + 0.4)); m.lab.style.opacity = ease(span(t, T(6, "home"), T(6, "home") + 0.4)); });
+  s.ruleBar.fill.style.width = s.ruleBar.x(120 * ease(span(t, T(R(11), "If"), T(R(11), "If") + 1.5)));
+  s.ruleBar.marks.forEach((m) => { m.tick.style.opacity = ease(span(t, T(R(11), "If"), T(R(11), "If") + 0.4)); m.lab.style.opacity = ease(span(t, T(R(11), "home"), T(R(11), "home") + 0.4)); });
   s.ruleBar.who.style.opacity = 0;
   drawMap(s.map, t, cut[1], cut[2]);
   shot(s.c, t, cut[2], cut[3]);
-  drawDoc(s.en, t, cut[2], cut[2] + 0.4, T(6, "153"));
+  drawDoc(s.en, t, cut[2], cut[2] + 0.4, T(R(11), "153"));
   shot(s.d, t, cut[3], cut[4]);
   drawDoc(s.es, t, cut[3], cut[3] + 0.4, cut[3] + 0.9);
   shot(s.e, t, cut[4], cut[5]);
   rise(s.title, t, cut[4]);
   s.bar.marks.forEach((m, k) => { const a = cut[4] + 0.3 + k * 0.4; m.tick.style.opacity = ease(span(t, a, a + 0.4)); m.lab.style.opacity = ease(span(t, a, a + 0.4)); });
-  const w = T(6, "engineer");
+  const w = T(R(11), "engineer");
   s.bar.fill.style.width = s.bar.x(170 * ease(span(t, w, w + 1.6)));
   s.bar.who.style.left = s.bar.x(170 * ease(span(t, w, w + 1.6)));
   s.bar.who.style.opacity = ease(span(t, w, w + 0.3));
-  rise(s.taxed, t, T(6, "owes"));
-  rise(s.free, t, T(6, "none"));
+  rise(s.taxed, t, T(R(11), "owes"));
+  rise(s.free, t, T(R(11), "none"));
 });
 
-window.ready = Promise.all([...document.images].map((img) => img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })));
-window.seek(0);

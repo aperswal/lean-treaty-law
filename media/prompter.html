@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prompter</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  #band { position: fixed; left: 50%; top: 0; width: min(1100px, 80vw); height: 34vh; transform: translateX(-50%); overflow: hidden;
+    background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.5)); border-radius: 0 0 18px 18px;
+    -webkit-mask-image: linear-gradient(transparent 0, #000 14%, #000 80%, transparent 100%); }
+  #text { position: absolute; left: 0; right: 0; padding: 0 40px; color: #fff; font-size: 46px; line-height: 1.35; font-weight: 600; text-align: center; }
+  #row { position: fixed; left: 24px; top: 20px; color: #fff; font-size: 20px; opacity: 0.8; }
+  #rec { position: fixed; right: 24px; top: 20px; color: #fff; font-size: 20px; display: none; align-items: center; gap: 10px; }
+  #rec::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: #e0312b; }
+  #help { position: fixed; left: 0; right: 0; bottom: 18px; text-align: center; color: #fff; font-size: 18px; opacity: 0.75; text-shadow: 0 1px 3px #000; }
+</style>
+</head>
+<body>
+<video id="cam" autoplay muted playsinline></video>
+<div id="band"><div id="text"></div></div>
+<div id="row"></div>
+<div id="rec">Recording</div>
+<div id="help">R start or stop a take &nbsp;·&nbsp; Space pause scrolling &nbsp;·&nbsp; ← → change row &nbsp;·&nbsp; ↑ ↓ scroll speed</div>
+<script>
+const ROWS = [
+  [1, "My name is Adi. I went through every treaty the United Nations has published since 1946, looking for mistakes. I found treaties that refer to articles they don't have, and treaties that say different things depending on which language you read."],
+  [4, "People have already checked US, Canadian and Indian laws for these kinds of mistakes. I wanted to see if treaties have them too."],
+  [7, "Eight of those references point to an article or paragraph the treaty doesn't have. I opened each one on the original scanned page, compared it with the other languages, and all eight are real mistakes. Here are two of them."],
+  [10, "A lot of treaties are signed in two or more languages, and every one of those versions is legally binding. So I also compared the languages against each other, looking for places where the numbers don't match."],
+  [12, "There could be more mistakes like these. All the code is open source, and the link is below. If you're a lawyer or a translator, I'd love your help checking the rest."],
+];
+const cam = document.getElementById("cam"), band = document.getElementById("band"), text = document.getElementById("text");
+const rowLabel = document.getElementById("row"), rec = document.getElementById("rec");
+let i = 0, y = 0, speed = 24, scrolling = false, last = 0, stream, recorder, chunks = [], takes = {};
+
+function show() {
+  text.textContent = ROWS[i][1];
+  y = band.clientHeight * 0.3;
+  text.style.top = `${y}px`;
+  rowLabel.textContent = `Row ${ROWS[i][0]} · ${i + 1} of ${ROWS.length} · speed ${speed}`;
+}
+function tick(now) {
+  const dt = last ? (now - last) / 1000 : 0;
+  last = now;
+  if (scrolling && y + text.clientHeight > band.clientHeight * 0.3) {
+    y -= speed * dt;
+    text.style.top = `${y}px`;
+  }
+  requestAnimationFrame(tick);
+}
+function save() {
+  const type = recorder.mimeType.includes("mp4") ? "mp4" : "webm";
+  const row = ROWS[i][0];
+  takes[row] = (takes[row] || 0) + 1;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType }));
+  a.download = `row${String(row).padStart(2, "0")}-take${takes[row]}.${type}`;
+  a.click();
+  chunks = [];
+}
+function toggleRecord() {
+  if (recorder && recorder.state === "recording") {
+    recorder.stop();
+    scrolling = false;
+    rec.style.display = "none";
+    return;
+  }
+  const mime = ["video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"].find((m) => MediaRecorder.isTypeSupported(m));
+  recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 12000000 });
+  recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  recorder.onstop = save;
+  recorder.start(1000);
+  show();
+  rec.style.display = "flex";
+  setTimeout(() => { scrolling = true; }, 1200);
+}
+addEventListener("keydown", (e) => {
+  if (e.key === "r" || e.key === "R") toggleRecord();
+  else if (e.key === " ") { scrolling = !scrolling; e.preventDefault(); }
+  else if (e.key === "ArrowRight" && i < ROWS.length - 1) { i++; scrolling = false; show(); }
+  else if (e.key === "ArrowLeft" && i > 0) { i--; scrolling = false; show(); }
+  else if (e.key === "ArrowUp") { speed += 6; show(); }
+  else if (e.key === "ArrowDown") { speed = Math.max(12, speed - 6); show(); }
+});
+navigator.mediaDevices.getUserMedia({
+  video: { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } },
+  audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+}).then((s) => { stream = s; cam.srcObject = s; show(); requestAnimationFrame(tick); })
+  .catch((err) => { text.textContent = `Camera blocked: ${err.message}. Allow camera and microphone, then reload.`; });
+</script>
+</body>
+</html>
